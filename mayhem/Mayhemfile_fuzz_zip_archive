@@ -1,0 +1,11 @@
+project: savantenvs/Nabla
+target: fuzz_zip_archive
+image: $MAYHEM_DOCKER_IMAGE
+duration: 1200
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_zip_archive/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_zip_archive
+    libfuzzer: true
+    timeout: 5
